@@ -22,8 +22,11 @@ AI-powered movie review sentiment analyzer using Hugging Face DistilBERT.
 
 1. Clone the repository
 2. Install dependencies: `pip install -r requirements.txt`
-3. Run the app: `python app.py`
-4. Open your browser and go to `http://localhost:5000`
+3. (Optional) If you have trained model files, place them in the `results/` directory
+4. Run the app: `python app.py`
+5. Open your browser and go to `http://localhost:5000`
+
+**Note**: The `results/` directory (containing large model checkpoints) is not included in this repo due to file size limits.
 
 ## Project Structure
 
