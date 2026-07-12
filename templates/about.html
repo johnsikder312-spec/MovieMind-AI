@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}About Project - MovieMind AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg fade-in">
+            <div class="card-body p-5">
+                <h1 class="card-title mb-4">
+                    <i class="bi bi-info-circle me-2"></i>
+                    About This Project
+                </h1>
+                <p class="lead mb-4">
+                    Welcome to MovieMind AI! This project demonstrates how to use 
+                    state-of-the-art AI to analyze the sentiment of movie reviews.
+                </p>
+                
+                <h3 class="mt-5 mb-3">What is Sentiment Analysis?</h3>
+                <p class="mb-4">
+                    Sentiment analysis is a natural language processing (NLP) technique that 
+                    determines the emotional tone behind a piece of text. In this case, we're 
+                    using it to classify movie reviews as either positive or negative.
+                </p>
+                
+                <h3 class="mt-5 mb-3">Key Features</h3>
+                <ul class="list-group mb-4">
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Real-time sentiment prediction
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Confidence score display with visual bar
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Prediction history
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Dark/light mode support
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Responsive design for all devices
+                    </li>
+                </ul>
+                
+                <h3 class="mt-5 mb-3">How It Works</h3>
+                <p class="mb-4">
+                    This application uses a pre-trained DistilBERT model from Hugging Face, 
+                    fine-tuned on the Stanford Sentiment Treebank (SST-2) dataset. The model 
+                    has been trained to understand the context and sentiment of text passages, 
+                    allowing it to accurately classify movie reviews.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

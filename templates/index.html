@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Movie Sentiment Analyzer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- Hero Section -->
+        <div class="text-center mb-5 fade-in">
+            <h1 class="display-4 fw-bold">
+                    <i class="bi bi-film me-2"></i>
+                    MovieMind AI
+                </h1>
+            <p class="lead">Analyze movie reviews with state-of-the-art AI!</p>
+        </div>
+
+        <!-- Prediction Form -->
+        <div class="card mb-5 shadow-lg fade-in">
+            <div class="card-body p-5">
+                <h5 class="card-title mb-4">
+                    <i class="bi bi-chat-square-quote me-2"></i>
+                    Enter Your Movie Review
+                </h5>
+                <form id="predictionForm">
+                    <div class="mb-4">
+                        <textarea 
+                            class="form-control" 
+                            id="reviewInput" 
+                            rows="4" 
+                            placeholder="Write your movie review here... e.g. 'This movie was fantastic! Great acting and a compelling plot!'"
+                        ></textarea>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" id="submitBtn" class="btn btn-primary btn-lg">
+                            <i class="bi bi-magic me-2"></i>
+                            Analyze Sentiment
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Error Alert -->
+                <div id="errorAlert" class="alert alert-danger mt-4" style="display: none;"></div>
+                
+                <!-- Result Card -->
+                <div id="resultCard" class="card mt-4 border-primary" style="display: none;">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-ticket-perforated me-2"></i>
+                            🎬 Movie Review Analysis
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <h4 id="sentimentText" class="card-title mb-3"></h4>
+                        <p id="confidenceText" class="card-text mb-3"></p>
+                        
+                        <!-- Confidence Bar -->
+                        <div class="mb-4">
+                            <div class="confidence-bar-container">
+                                <div id="confidenceBar" class="confidence-bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        
+                        <p id="explanationText" class="card-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prediction History -->
+        {% if history %}
+        <div class="card shadow-lg fade-in">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-4">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Recent Predictions
+                </h5>
+                <div class="list-group list-group-flush">
+                    {% for item in history %}
+                    <div class="list-group-item history-item py-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="mb-0">{{ item.emoji }} {{ item.sentiment }} ({{ item.confidence }}%)</h6>
+                        </div>
+                        <p class="mb-0 text-muted small">{{ item.review }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

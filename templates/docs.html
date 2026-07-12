@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Documentation - MovieMind AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow-lg fade-in">
+            <div class="card-body p-5">
+                <h1 class="card-title mb-4">
+                    <i class="bi bi-book-half me-2"></i>
+                    Project Documentation
+                </h1>
+                <p class="lead mb-4">
+                    Everything you need to know about the MovieMind AI project.
+                </p>
+                
+                <nav id="docsNav" class="mb-5">
+                    <ul class="nav nav-pills flex-column flex-md-row">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#gettingStarted">Getting Started</a>
+                        </li>
+                        <li class="nav-item ms-md-2">
+                            <a class="nav-link" href="#techStack">Tech Stack</a>
+                        </li>
+                        <li class="nav-item ms-md-2">
+                            <a class="nav-link" href="#fileStructure">File Structure</a>
+                        </li>
+                        <li class="nav-item ms-md-2">
+                            <a class="nav-link" href="#apiEndpoints">API Endpoints</a>
+                        </li>
+                    </ul>
+                </nav>
+                
+                <div id="gettingStarted" class="mb-5">
+                    <h3 class="mb-3">Getting Started</h3>
+                    <h5 class="mt-4 mb-2">Prerequisites</h5>
+                    <ul class="mb-4">
+                        <li>Python 3.7 or higher</li>
+                        <li>pip package manager</li>
+                    </ul>
+                    
+                    <h5 class="mt-4 mb-2">Installation</h5>
+                    <div class="bg-dark text-light p-3 rounded mb-4">
+                        <code>
+                            # Install required packages<br>
+                            pip install flask transformers torch datasets
+                        </code>
+                    </div>
+                    
+                    <h5 class="mt-4 mb-2">Running the Application</h5>
+                    <div class="bg-dark text-light p-3 rounded">
+                        <code>
+                            # Start the Flask server<br>
+                            python app.py
+                        </code>
+                    </div>
+                </div>
+                
+                <div id="techStack" class="mb-5">
+                    <h3 class="mb-3">Tech Stack</h3>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">Backend</h6>
+                                    <ul class="list-unstyled mb-0">
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>Flask</li>
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>Python</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">AI/ML</h6>
+                                    <ul class="list-unstyled mb-0">
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>Hugging Face Transformers</li>
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>PyTorch</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">Frontend</h6>
+                                    <ul class="list-unstyled mb-0">
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>HTML5</li>
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>CSS3</li>
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>Bootstrap 5</li>
+                                        <li><i class="bi bi-check-circle text-success me-2"></i>JavaScript</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="fileStructure" class="mb-5">
+                    <h3 class="mb-3">File Structure</h3>
+                    <div class="bg-dark text-light p-3 rounded">
+                        <pre>
+MovieMind-AI/
+├── app.py                 # Flask application
+├── model.py               # AI model wrapper
+├── requirements.txt       # Dependencies (create this!)
+├── static/
+│   ├── css/
+│   │   └── style.css      # Custom styles
+│   └── js/
+│       └── script.js      # Client-side JavaScript
+├── templates/
+│   ├── base.html          # Base template
+│   ├── index.html         # Homepage
+│   ├── about.html         # About page
+│   ├── model_info.html    # Model info page
+│   ├── contact.html       # Contact page
+│   ├── team.html          # Team page
+│   └── docs.html          # Documentation page
+└── results/               # Model checkpoint directory
+                        </pre>
+                    </div>
+                </div>
+                
+                <div id="apiEndpoints" class="mb-5">
+                    <h3 class="mb-3">API Endpoints</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <strong>GET /</strong> - Home page with prediction form
+                        </li>
+                        <li class="list-group-item">
+                            <strong>POST /predict</strong> - Predict sentiment from review
+                        </li>
+                        <li class="list-group-item">
+                            <strong>GET /about</strong> - About project page
+                        </li>
+                        <li class="list-group-item">
+                            <strong>GET /model-info</strong> - Model information page
+                        </li>
+                        <li class="list-group-item">
+                            <strong>GET /contact</strong> - Contact page
+                        </li>
+                        <li class="list-group-item">
+                            <strong>GET /team</strong> - Team page
+                        </li>
+                        <li class="list-group-item">
+                            <strong>GET /docs</strong> - Documentation page
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

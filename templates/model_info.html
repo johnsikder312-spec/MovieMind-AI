@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}About Model - MovieMind AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg fade-in">
+            <div class="card-body p-5">
+                <h1 class="card-title mb-4">
+                    <i class="bi bi-robot me-2"></i>
+                    About the AI Model
+                </h1>
+                <p class="lead mb-4">
+                    This project uses <strong>DistilBERT</strong>, a lighter and faster version 
+                    of BERT (Bidirectional Encoder Representations from Transformers).
+                </p>
+                
+                <h3 class="mt-5 mb-3">What is DistilBERT?</h3>
+                <p class="mb-4">
+                    DistilBERT is a distilled version of BERT, which means it's smaller, faster, 
+                    and cheaper to run while retaining 97% of BERT's performance. It was created 
+                    by Hugging Face and is perfect for real-world applications where efficiency 
+                    is important.
+                </p>
+                
+                <h3 class="mt-5 mb-3">Key Features of DistilBERT</h3>
+                <ul class="list-group mb-4">
+                    <li class="list-group-item">
+                        <i class="bi bi-lightning-fill text-warning me-2"></i>
+                        <strong>Fast:</strong> 60% faster than BERT
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-box-seam me-2"></i>
+                        <strong>Small:</strong> 40% smaller than BERT
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-bar-chart-fill text-success me-2"></i>
+                        <strong>Accurate:</strong> Retains 97% of BERT's performance
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-code-square me-2"></i>
+                        <strong>Open Source:</strong> Available on Hugging Face Hub
+                    </li>
+                </ul>
+                
+                <h3 class="mt-5 mb-3">Dataset</h3>
+                <p class="mb-4">
+                    The model is fine-tuned on the <strong>Stanford Sentiment Treebank (SST-2)</strong> 
+                    dataset, which consists of movie reviews labeled as positive or negative. This 
+                    dataset is a standard benchmark for sentiment analysis tasks.
+                </p>
+                
+                <h3 class="mt-5 mb-3">How It Makes Predictions</h3>
+                <ol class="mb-4">
+                    <li class="mb-2">The input text is tokenized using BERT's tokenizer</li>
+                    <li class="mb-2">Tokens are converted to numerical embeddings</li>
+                    <li class="mb-2">The model processes the embeddings through multiple transformer layers</li>
+                    <li class="mb-2">Finally, it outputs probabilities for positive and negative classes</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

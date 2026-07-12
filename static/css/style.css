@@ -1,0 +1,109 @@
+/* Animated gradient background */
+body {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.light-mode {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+}
+
+.dark-mode {
+    background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #533483);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    color: #f8f9fa;
+}
+
+.dark-mode .navbar,
+.dark-mode footer {
+    background-color: #0a0a15 !important;
+}
+
+.dark-mode .card {
+    background-color: #1a1a2e;
+    color: #f8f9fa;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Smooth animations */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Confidence bar styles */
+.confidence-bar-container {
+    background-color: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 30px;
+}
+
+.dark-mode .confidence-bar-container {
+    background-color: #2d2d44;
+}
+
+.confidence-bar {
+    height: 100%;
+    transition: width 0.5s ease-in-out;
+    border-radius: 10px;
+}
+
+.confidence-bar.positive {
+    background: linear-gradient(90deg, #28a745, #20c997);
+}
+
+.confidence-bar.negative {
+    background: linear-gradient(90deg, #dc3545, #fd7e14);
+}
+
+/* Button hover effects */
+.btn-primary {
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+/* Card hover effects */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Loading spinner */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Prediction history */
+.history-item {
+    border-left: 4px solid #007bff;
+    transition: all 0.2s ease;
+}
+
+.history-item:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+.dark-mode .history-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
